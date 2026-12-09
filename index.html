@@ -3,6 +3,27 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#172324"><meta name="description" content="Альпийское эхо: исследуй воксельный мир, строй и лови свет.">
 <title>Альпийское эхо | Alpine Echo</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23182121'/%3E%3Cpath d='M4 23l10-17 11 17h-5l-6-10-6 10z' fill='%23f4be72'/%3E%3Cpath d='m19 21 3-5 5 7h-5z' fill='%23f7eee2'/%3E%3C/svg%3E"><link rel="stylesheet" href="./ui.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alpine Echo">
+<script type="module" src="./pwa.mjs"></script>
+<style>
+  #pwa-install{display:inline-flex;align-items:center;gap:7px}
+  #pwa-install svg{width:17px;height:17px;color:var(--sun)}
+  #pwa-help{width:min(410px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;
+    margin:auto;padding:clamp(20px,4vw,30px);pointer-events:auto;color:var(--paper);background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 70px #0008;font:inherit;text-shadow:none}
+  #pwa-help::backdrop{background:rgb(8 17 20 / .8)}
+  #pwa-help h2{color:var(--paper);font:500 28px/1.1 var(--display);letter-spacing:-.03em}
+  #pwa-help ol{padding-left:1.55em;margin:19px 0 16px}
+  #pwa-help li+li{margin-top:8px}
+  #pwa-help li::marker{font-weight:650;color:var(--sun)}
+  #pwa-cache{color:var(--soft);font-size:13px;line-height:1.45;margin:0 0 16px}
+  #pwa-close{min-height:44px}
+  @media(display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui),(display-mode:window-controls-overlay){#pwa-install{display:none!important}}
+</style>
 </head>
 <body>
 <main id="stage" aria-label="Альпийское эхо">
@@ -13,8 +34,14 @@
     <section id="intro" aria-labelledby="intro-title">
       <h1 id="intro-title">Альпийское<br><span>эхо</span></h1>
       <p class="lead">Один блок на ладони. Целый мир впереди.</p>
-      <div class="launch-actions"><button type="button" class="primary" id="enter" disabled><span id="enter-label">Генерация мира…</span></button><button type="button" class="glass" data-open="worlds">Мои миры</button><button type="button" class="icon glass" data-open="settings" aria-label="Настройки графики" title="Настройки графики"><svg data-icon="settings"></svg></button></div>
+      <div class="launch-actions"><button type="button" class="primary" id="enter" disabled><span id="enter-label">Генерация мира…</span></button><button type="button" class="glass" data-open="worlds">Мои миры</button><button type="button" class="icon glass" data-open="settings" aria-label="Настройки графики" title="Настройки графики"><svg data-icon="settings"></svg></button><button type="button" class="glass" id="pwa-install" aria-label="Установить игру как приложение" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>Установить</button></div>
       <div id="load-status" role="status">Подготовка ландшафта…</div>
+      <dialog id="pwa-help" aria-labelledby="pwa-title">
+        <h2 id="pwa-title">Установить Alpine Echo</h2>
+        <ol id="pwa-steps"></ol>
+        <p id="pwa-cache" role="status"></p>
+        <button type="button" class="primary" id="pwa-close" autofocus>Понятно</button>
+      </dialog>
     </section>
     <div id="hud" hidden>
       <div class="hud-top"><button class="hudmark tool" type="button" data-open="menu" aria-label="Меню" title="Меню (Esc)"><svg data-icon="menu"></svg></button><div class="compass" aria-hidden="true"><span id="bearing">С</span><i></i><span id="bearing-num">000°</span></div>
