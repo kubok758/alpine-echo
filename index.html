@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#172324"><meta name="description" content="Альпийское эхо: исследуй воксельный мир, строй и лови свет.">
+<title>Альпийское эхо | Alpine Echo</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23182121'/%3E%3Cpath d='M4 23l10-17 11 17h-5l-6-10-6 10z' fill='%23f4be72'/%3E%3Cpath d='m19 21 3-5 5 7h-5z' fill='%23f7eee2'/%3E%3C/svg%3E"><link rel="stylesheet" href="./ui.css">
+</head>
+<body>
+<main id="stage" aria-label="Альпийское эхо">
+  <canvas id="game" tabindex="0" aria-label="Игровой мир, вид от первого лица"></canvas>
+  <div id="shell" data-screen="intro">
+    <div id="intro-shade" aria-hidden="true"></div>
+    <div class="brand" id="brand"><svg viewBox="0 0 48 32" width="48" height="32" fill="none" aria-hidden="true"><path d="M2 28 17 3l15 25h-7l-8-14-8 14z" fill="currentColor"/><path d="m31 25 5-9 9 12H33z" fill="currentColor"/></svg><span>Alpine Echo</span></div>
+    <section id="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Альпийское<br><span>эхо</span></h1>
+      <p class="lead">Один блок на ладони. Целый мир впереди.</p>
+      <div class="launch-actions"><button type="button" class="primary" id="enter" disabled><span id="enter-label">Генерация мира…</span></button><button type="button" class="glass" data-open="worlds">Мои миры</button><button type="button" class="icon glass" data-open="settings" aria-label="Настройки графики" title="Настройки графики"><svg data-icon="settings"></svg></button></div>
+      <div id="load-status" role="status">Подготовка ландшафта…</div>
+    </section>
+    <div id="hud" hidden>
+      <div class="hud-top"><button class="hudmark tool" type="button" data-open="menu" aria-label="Меню" title="Меню (Esc)"><svg data-icon="menu"></svg></button><div class="compass" aria-hidden="true"><span id="bearing">С</span><i></i><span id="bearing-num">000°</span></div>
+        <div class="hud-tools"><button class="tool" data-open="inventory" type="button" aria-label="Инвентарь" title="Инвентарь (E)"><svg data-icon="bag"></svg></button><button type="button" data-open="photo" class="tool" aria-label="Фоторежим" title="Фоторежим (F2)"><svg data-icon="photo"></svg></button><button type="button" data-open="settings" class="tool" aria-label="Настройки" title="Настройки (O)"><svg data-icon="settings"></svg></button></div>
+      </div>
+      <div id="reticle" aria-hidden="true"><i></i></div>
+      <section id="quick" aria-label="Панель быстрого доступа"><div id="vitals" hidden><span id="health"></span><span id="hunger"></span><button id="eat" title="Съесть ягоды (R)" aria-label="Съесть ягоды">Ягоды</button></div><div id="hotbar"></div><span id="equipped"></span></section>
+      <div class="telemetry"><button id="tele-toggle" type="button" aria-expanded="false" aria-label="Показатели производительности"><i aria-hidden="true"></i><span id="meter">FPS</span></button><div id="tele-detail" hidden></div></div>
+      <div id="touch-controls" aria-label="Сенсорное управление"><div id="stick" role="group" aria-label="Джойстик движения"><i></i></div><div id="touch-actions"></div></div>
+    </div>
+    <div id="photo-controls" hidden><span>Фоторежим</span><button type="button" data-open="photo" class="tool" aria-label="Параметры кадра"><svg data-icon="settings"></svg></button><button id="snap-photo" type="button" class="tool" aria-label="Скачать кадр PNG" title="Скачать кадр PNG"><svg data-icon="save"></svg></button><button id="hide-photo" type="button">Скрыть всё</button><button id="exit-photo" type="button" class="tool" aria-label="Выйти из фоторежима"><svg data-icon="close"></svg></button></div>
+    <div id="toast" role="status" hidden></div>
+    <div id="overlay" hidden><div id="backdrop"></div><section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" tabindex="-1">
+      <header class="panel-head"><div class="panel-symbol" aria-hidden="true"><svg id="panel-symbol"></svg></div><h2 id="panel-title">Меню</h2><button type="button" id="close" class="tool" aria-label="Закрыть"><svg data-icon="close"></svg></button></header>
+      <div id="panel-body"></div>
+    </section></div>
+  </div>
+  <noscript>Для запуска игры включи JavaScript в браузере.</noscript>
+</main><script type="module" src="./main.mjs"></script>
+</body></html>
